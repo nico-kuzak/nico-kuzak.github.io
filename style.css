@@ -45,6 +45,7 @@ h2 {font-size:1.65rem}
 h3 {font-size:1.3rem}
 header {display:grid;grid-template-columns:1fr 36%;align-items:center;gap:32px;position:relative;padding:50px 0 4px}
 .subtitle {font-size:1.1rem;margin-top:5px;text-wrap:balance}
+#bio {margin-top:10px;color:var(--muted);text-wrap:balance}
 nav,.socials {display:flex;align-items:center}
 nav {margin-top:12px;gap:22px;font-weight:550}
 nav a,.socials a {display:grid;place-items:center;min-height:44px;text-decoration:none}
@@ -128,7 +129,7 @@ dialog::backdrop {background:#0d1422a8;backdrop-filter:blur(6px)}
 }
 @media (max-width:810px) {
   header {gap:20px;padding-top:30px}
-  #theme {right:calc(36% + 20px);bottom:calc(50% - 105px)}
+  #theme {right:calc(36% + 20px)}
   .subtitle {font-size:1rem}
   .actions {gap:6px 14px;font-size:.87rem}
   .primary {padding:0 14px}
