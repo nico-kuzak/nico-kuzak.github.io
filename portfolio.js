@@ -15,12 +15,17 @@ themeButton.addEventListener('click', () => {
   try { localStorage.setItem('theme', document.documentElement.dataset.theme); } catch { /* Keep this session's choice. */ }
 });
 
-const photos = ['Nico Kuzak', 'Nico with two friends', 'Nico with a friend', 'A selfie of Nico'];
+const photos = [
+  'Nico Kuzak',
+  'Nico and a friend at an outdoor wedding',
+  'Nico and friends supporting Argentina at the World Cup',
+  'Nico and three friends in formalwear'
+];
 let photo = 0;
 byId('next-photo').hidden = false;
 byId('next-photo').addEventListener('click', () => {
   photo = (photo + 1) % photos.length;
-  byId('portrait').src = 'images/web/nico' + (photo + 1) + '.webp';
+  byId('portrait').src = 'images/web/nico' + (photo + 1) + '.webp?v=2';
   byId('portrait').alt = photos[photo];
   byId('counter').textContent = (photo + 1) + ' / ' + photos.length;
 });
