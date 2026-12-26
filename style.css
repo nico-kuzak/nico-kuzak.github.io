@@ -46,12 +46,8 @@ h3 {font-size:1.3rem}
 header {display:grid;grid-template-columns:1fr 36%;align-items:center;gap:32px;position:relative;padding:50px 0 4px}
 .subtitle {font-size:1.1rem;margin-top:5px;text-wrap:balance}
 #bio {margin-top:10px;color:var(--muted);text-wrap:balance}
-nav,.socials {display:flex;align-items:center}
-nav {margin-top:12px;flex-wrap:wrap;gap:0 22px;font-weight:550}
-nav a,.socials a {display:grid;place-items:center;min-height:44px;text-decoration:none}
-nav a:hover,article h3 a:hover {text-decoration:underline}
-.socials {margin-left:-8px;gap:6px}
-.socials a {width:44px;color:var(--ink)}
+.socials {display:flex;align-items:center;margin-left:-8px;gap:6px}
+.socials a {display:grid;place-items:center;width:44px;min-height:44px;color:var(--ink);text-decoration:none}
 .socials a:not(.email)::before {
   content:"";width:26px;height:26px;background:currentColor;
   -webkit-mask:var(--icon) center/contain no-repeat;
@@ -79,9 +75,9 @@ nav a:hover,article h3 a:hover {text-decoration:underline}
 [data-theme=dark] .sun {display:block}
 section {margin:36px 0}
 section > h2 {border-bottom:2px solid var(--rule);padding-bottom:7px;margin:0 0 14px}
-.resume-links {display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px}
+.resume-links {display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;margin-top:10px}
 .resume-links a {display:inline-flex;align-items:center;min-height:44px;gap:6px;font-weight:550;text-decoration:none}
-.resume-links a:hover {text-decoration:underline}
+.resume-links a:hover,article h3 a:hover {text-decoration:underline}
 #hobbies li {margin:7px 0}
 footer {border-top:1px solid var(--rule);padding:20px 0 32px;font-size:.875rem;text-align:center}
 
@@ -137,7 +133,6 @@ dialog::backdrop {background:#0d1422a8;backdrop-filter:blur(6px)}
   h1 {font-size:2.3rem}
   h2 {font-size:1.5rem}
   .subtitle {line-height:1.45;margin-top:10px}
-  nav {margin-top:6px;gap:0 clamp(12px,4.5vw,28px);font-size:.96rem}
   .photos {margin-top:16px}
   section {margin:30px 0}
   .project-grid {grid-template-columns:1fr;gap:30px}
@@ -147,6 +142,5 @@ dialog::backdrop {background:#0d1422a8;backdrop-filter:blur(6px)}
   #steps button {font-size:.82rem}
 }
 @media (max-width:360px) {
-  nav {font-size:.875rem;gap:0 11px}
   .tour-actions {font-size:.85rem}
 }
