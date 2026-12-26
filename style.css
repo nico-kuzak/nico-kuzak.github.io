@@ -74,7 +74,15 @@ nav a:hover,article h3 a:hover {text-decoration:underline}
 [data-theme=dark] .sun {display:block}
 section {margin:36px 0}
 section > h2 {border-bottom:2px solid var(--rule);padding-bottom:7px;margin:0 0 14px}
-.publications h3 {margin:17px 0 6px;font-size:1.18rem;color:var(--text)}
+.resume-links,.contact-links {display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px}
+.resume-links {margin-top:-7px}
+.resume-links a,.email {display:inline-flex;align-items:center;min-height:44px;gap:6px;font-weight:550;text-decoration:none}
+.resume-links a:hover,.email:hover {text-decoration:underline}
+.contact-links {justify-content:space-between}
+.contact-links .socials {margin:0 -8px}
+.email {gap:10px;font-size:1.1rem}
+.email svg {width:23px;height:23px}
+.publications h3 {margin:10px 0 6px;font-size:1.18rem;color:var(--text)}
 #hobbies li {margin:7px 0}
 footer {border-top:1px solid var(--rule);padding:20px 0 32px;font-size:.875rem;text-align:center}
 
@@ -85,13 +93,13 @@ article {display:flex;flex-direction:column;align-items:flex-start}
 .preview img {width:100%;transition:transform .25s ease}
 article h3 {margin:16px 0 6px;font-size:1.38rem}
 article p {margin-bottom:16px}
-article a,.contact-btn,.access {text-decoration:none}
+article a,.access {text-decoration:none}
 .actions,.tour-top,.tour-actions {display:flex;align-items:center;gap:20px;font-size:.94rem;font-weight:560}
 .actions {margin-top:auto;flex-wrap:wrap;row-gap:6px}
-.primary,.contact-btn,.access {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
-.primary,.contact-btn {font-size:.94rem;font-weight:600;background:var(--ink);color:var(--paper);border-radius:7px;padding:0 17px}
+.primary,.access {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+.primary {font-size:.94rem;font-weight:600;background:var(--ink);color:var(--paper);border-radius:7px;padding:0 17px}
 .primary span {font-size:11px}
-.primary:hover,.contact-btn:hover {background:var(--accent)}
+.primary:hover {background:var(--accent)}
 .access:hover {text-decoration:underline}
 body:has(dialog[open]) {overflow:hidden}
 dialog {border:1px solid var(--rule);color:var(--text);background:var(--paper);padding:0;border-radius:12px;width:min(94%,540px);max-height:91dvh;overscroll-behavior:contain;box-shadow:0 20px 80px #0003}
