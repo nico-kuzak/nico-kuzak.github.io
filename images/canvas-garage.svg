@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 252" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" fill="#f3f7ff">
+  <title>Canvas Garage sample parking map</title>
+  <style>
+    .scene { display:none }
+    .scene:target { display:inline }
+    .scene:target ~ .default { display:none }
+    .floor {font-size:36px; font-weight:700; letter-spacing:-1.5px}
+    .label {font-size:15px;fill:#bfcbdf}
+  </style>
+  <defs>
+    <linearGradient id="night" x2="1" y2="1">
+      <stop stop-color="#202b40"/><stop offset="1" stop-color="#0b101a"/>
+    </linearGradient>
+    <linearGradient id="badge" x2="0" y2="1">
+      <stop stop-color="#83beff"/><stop offset="1" stop-color="#2751cb"/>
+    </linearGradient>
+    <pattern id="bays" width="15" height="26" patternUnits="userSpaceOnUse">
+      <rect width="15" height="26" fill="#374459"/>
+      <path d="M.5 0V26" stroke="#7788a1" stroke-width="1.2"/>
+    </pattern>
+    <g id="plan">
+      <rect width="225" height="200" rx="13" fill="#293446" stroke="#435068"/>
+      <rect width="201" height="25" x="0" y="0" rx="4" fill="url(#bays)"/>
+      <rect width="201" height="25" x="0" y="175" rx="4" fill="url(#bays)"/>
+      <rect width="150" height="24" transform="translate(225 25) rotate(90)" fill="url(#bays)"/>
+      <rect width="75" height="20" transform="translate(35 138) rotate(-90)" fill="url(#bays)"/>
+      <rect x="0" y="25" width="23" height="150" rx="3" fill="#645032"/>
+      <g fill="#ffda91" font-size="12" font-weight="600">
+        <text transform="translate(8 64) rotate(90)">Ramp</text>
+        <path d="M12 110v24m-5-6 5 6 5-6" fill="none" stroke="#ffda91" stroke-width="2"/>
+      </g>
+      <rect x="78" y="60" width="97" height="80" rx="4" fill="#131b29"/>
+      <rect x="78" y="60" width="97" height="20" fill="url(#bays)"/>
+      <rect x="78" y="120" width="97" height="20" fill="url(#bays)"/>
+      <text x="126" y="104" font-size="12" font-weight="600" text-anchor="middle">Elevators</text>
+    </g>
+    <g id="parked">
+      <use href="#plan"/>
+      <rect x="198" y="82" width="28" height="19" rx="4" fill="#246bd1" stroke="#afd6ff" stroke-width="2"/>
+      <rect x="201" y="85" width="22" height="13" rx="5" fill="#d5deec"/>
+      <rect x="206" y="87" width="12" height="9" rx="2" fill="#172841"/>
+      <path d="M222 88v2m0 3v2" stroke="white" stroke-width="2"/>
+    </g>
+    <g id="brand">
+      <rect width="28" height="28" rx="8" fill="url(#badge)"/>
+      <text x="7" y="21" font-size="21" font-weight="700">P</text>
+      <text x="37" y="20" font-size="16" font-weight="600" letter-spacing="-.35">Canvas Garage</text>
+    </g>
+    <g id="levels" font-size="18" font-weight="650" text-anchor="middle">
+      <path id="key" d="M0 8Q0 0 8 0H40Q48 0 48 8V30Q48 38 40 38H8Q0 38 0 30Z" fill="#344056"/>
+      <use href="#key" x="55"/><use href="#key" x="110"/>
+      <use href="#key" y="45"/><use href="#key" x="55" y="45"/><use href="#key" x="110" y="45"/>
+      <rect x="110" width="48" height="38" rx="8" fill="#a7cbff"/>
+      <text x="24" y="25">3</text><text x="79" y="25">4</text><text x="134" y="25" fill="#0b2546">5</text>
+      <text x="24" y="70">6</text><text x="79" y="70">7</text><text x="134" y="70">8</text>
+    </g>
+  </defs>
+  <rect width="480" height="252" fill="url(#night)"/>
+  <g class="scene" id="choose">
+    <use href="#brand" x="30" y="30"/><use href="#plan" x="223" y="26"/>
+    <text class="floor" x="30" y="103">Floor 5</text>
+    <text class="label" x="31" y="129">Tap your space</text>
+    <use href="#levels" x="30" y="146"/>
+  </g>
+  <g class="scene" id="widget">
+    <rect x="49" y="36" width="382" height="180" rx="26" fill="#1c2535" stroke="#52617c"/>
+    <text x="71" y="73" font-size="16" font-weight="600" fill="#a7cbff">Canvas Garage</text>
+    <text x="405" y="73" font-size="15" text-anchor="end" fill="#a7cbff">↻ Refresh</text>
+    <text x="71" y="111" font-size="17" font-weight="600">Blue sedan</text>
+    <text x="70" y="154" class="floor">Floor 5</text>
+    <text x="71" y="182" class="label">Right wall · Middle</text>
+    <use href="#parked" transform="translate(286 93) scale(.51)"/>
+  </g>
+  <g class="default">
+    <use href="#brand" x="30" y="30"/><use href="#parked" x="223" y="26"/>
+    <text class="floor" x="30" y="103">Floor 5</text>
+    <text class="label" x="31" y="129">Right wall · Middle</text>
+    <use href="#levels" x="30" y="146"/>
+  </g>
+</svg>

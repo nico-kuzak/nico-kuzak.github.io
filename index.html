@@ -1,99 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nico Kuzak</title>
-  <link rel="icon" href="images/favicon.png" type="image/png" />
-  <script src="https://kit.fontawesome.com/d2b47aeafb.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nico Kuzak · Machine Learning Engineer</title>
+  <meta name="description" content="Nico Kuzak, Senior Machine Learning Engineer at Rocket Money. Explore my work and take a short tour of Fretbook and Canvas Garage.">
+  <link rel="canonical" href="https://nicokuzak.com/">
+  <meta property="og:title" content="Nico Kuzak · Machine Learning Engineer">
+  <meta property="og:description" content="My work at Rocket Money and side projects for guitar practice and parking.">
+  <meta property="og:image" content="https://nicokuzak.com/images/nico1.jpg">
+  <link rel="icon" href="images/favicon.png" type="image/jpeg">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="portfolio.js" defer></script>
 </head>
 <body>
-  <button id="theme-toggle" title="Toggle Dark Mode">🌓</button>
-
-  <header>
-    <div class="header-container">
-      <h1>Nico Kuzak</h1>
-      <p class="subtitle">Senior Machine Learning Engineer @ Rocket Money</p>
-
-      <nav class="navbar">
-        <a href="#bio">About</a>
-        <a href="#professional">Work</a>
-        <a href="#projects">Projects</a>
-        <a href="#hobbies">Hobbies</a>
-      </nav>
-
-      <nav class="social-nav">
-        <a href="https://twitter.com/nicokuzak" target="_blank"><i class="fa-brands fa-twitter"></i></a>
-        <a href="https://github.com/nico-kuzak" target="_blank"><i class="fa-brands fa-github"></i></a>
-        <a href="https://instagram.com/nicokuzak" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/nicokuzak" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-      </nav>
-
-      <img id="rotatingImage" src="" alt="Rotating image" />
-    </div>
+  <header id="top">
+    <a class="monogram" href="#top" aria-label="Nico Kuzak, back to top">NK<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#professional">Work</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme" type="button" aria-label="Switch theme" hidden>
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
   </header>
 
   <main>
-    <section id="bio">
-      <h2>About Me</h2>
-      <p>Hello! I'm Nico Kuzak, a Senior Machine Learning Engineer @ Rocket Money. This site is a work in progress, so stay tuned for updates!</p>
-    </section>
-
-    <section id="professional">
-      <h2>Professional</h2>
-      <p>
-        Interested in my background? View my <a href="https://github.com/nico-kuzak/nico-kuzak.github.io/blob/main/docs/nico_kuzak_resume.pdf" target="_blank">resume</a>
-        or <a href="docs/nico_kuzak_resume.pdf" download>download the PDF</a>.
-      </p>
-      <div class="publications">
-        <h3>Publications</h3>
-        <ul>
-          <li><a href="https://huggingface.co/blog/rocketmoney-case-study" target="_blank">R$ x 🤗: Scaling Volatile ML Models in Production</a></li>
-        </ul>
+    <section id="bio" aria-label="About">
+      <div>
+        <h1>Nico Kuzak</h1>
+        <p class="role">Senior Machine Learning Engineer at <strong>Rocket Money</strong></p>
+        <p class="intro">I work on machine learning systems in production. In my spare time, I build tools to help me practice guitar and remember where I parked.</p>
+        <div class="links">
+          <a href="https://github.com/nico-kuzak">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/nicokuzak">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="mailto:nico@kuzak.me">Email me <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="photos">
+        <img id="portrait" src="images/web/nico1.webp" width="960" height="636" alt="Nico Kuzak" fetchpriority="high">
+        <button type="button" id="next-photo" aria-label="Next photo" hidden>
+          <span id="counter">1 / 4</span>
+          <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
       </div>
     </section>
 
     <section id="projects">
-      <h2>Projects</h2>
+      <h2>Side projects</h2>
       <div class="project-grid">
-        <div class="project-card">
-          <h3>Test Project 1</h3>
-          <p>Test Project 1 Explanation</p>
-        </div>
-        <div class="project-card">
-          <h3>Test Project 2</h3>
-          <p>Test Project 2 Explanation</p>
+        <article>
+          <a class="preview" href="#fretbook" aria-label="View Fretbook demo" aria-haspopup="dialog">
+            <img src="images/fretbook.svg" width="480" height="252" alt="Fretbook highlighting a phrase in a guitar tab">
+          </a>
+          <h3><a href="#fretbook" aria-haspopup="dialog">Fretbook</a></h3>
+          <p>Turn a recording into a guitar tab, slow it down, and loop the tricky bars until they click.</p>
+          <div class="actions">
+            <a class="primary" href="#fretbook" aria-haspopup="dialog" aria-label="View Fretbook demo"><span aria-hidden="true">▶</span> View demo</a>
+            <a class="access" href="mailto:nico@kuzak.me?subject=Fretbook%20access&amp;body=Hi%20Nico%2C%0A%0AI%27d%20like%20to%20try%20Fretbook.%20Could%20you%20send%20me%20an%20invite%3F" aria-label="Email Nico for access to Fretbook">Email for access <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article>
+          <a class="preview" href="#canvas-garage" aria-label="View Canvas Garage demo" aria-haspopup="dialog">
+            <img src="images/canvas-garage.svg" width="480" height="252" alt="Canvas Garage showing a parked car on a sample floor plan">
+          </a>
+          <h3><a href="#canvas-garage" aria-haspopup="dialog">Canvas Garage</a></h3>
+          <p>Save a parking spot in two taps. Find it later on a map, right from your iPhone Home Screen.</p>
+          <div class="actions">
+            <a class="primary" href="#canvas-garage" aria-haspopup="dialog" aria-label="View Canvas Garage demo"><span aria-hidden="true">▶</span> View demo</a>
+            <a class="access" href="mailto:nico@kuzak.me?subject=Canvas%20Garage%20access&amp;body=Hi%20Nico%2C%0A%0AI%27d%20like%20to%20try%20Canvas%20Garage.%20Could%20you%20send%20me%20an%20invite%3F" aria-label="Email Nico for access to Canvas Garage">Email for access <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+      <noscript>The previews above use sample data. Enable JavaScript for the guided demos.</noscript>
+    </section>
+
+    <section id="professional" class="split">
+      <h2>Work</h2>
+      <div>
+        <p>I coauthored a case study on how we scaled machine learning models at Rocket Money without a dedicated MLOps team.</p>
+        <a class="article-link" href="https://huggingface.co/blog/rocketmoney-case-study">Scaling Volatile ML Models in Production <span aria-hidden="true">↗</span></a>
+        <div class="links">
+          <a href="docs/nico_kuzak_resume.pdf" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
+          <a href="docs/nico_kuzak_resume.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
-
-    <section id="hobbies">
+    <section id="hobbies" class="split">
       <h2>Hobbies</h2>
-      <ul>
-        <li>⚽ Playing & watching soccer (Boca Juniors + Argentina)</li>
-        <li>🧗 Rock climbing</li>
-        <li>📚 Reading Substacks & Stratechery</li>
-        <li>🏓 Padel</li>
-        <li>🧘 Yoga</li>
-      </ul>
+      <p>I play soccer and cheer for Boca Juniors and Argentina. I also climb, play padel, practice yoga, and read Stratechery and a few favorite Substacks.</p>
     </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <a class="contact-btn" href="mailto:nico@kuzak.me">Email Me</a>
+    <section id="contact" class="split">
+      <h2>Get in touch</h2>
+      <div>
+        <p>Want to talk about machine learning or try one of my projects?</p>
+        <a class="article-link" href="mailto:nico@kuzak.me">nico@kuzak.me <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2025 Nico Kuzak — All Rights Reserved</p>
+    <small>© <span id="year">2026</span> Nico Kuzak</small>
+    <div class="links">
+      <a href="https://twitter.com/nicokuzak">X</a>
+      <a href="https://instagram.com/nicokuzak">Instagram</a>
+      <a href="#top">Top ↑</a>
+    </div>
   </footer>
 
-  <script src="random_image.js"></script>
-  <script>
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-      document.body.classList.toggle('dark-mode');
-    });
-  </script>
+  <dialog id="tour" aria-labelledby="project-name" aria-describedby="preview-note">
+    <div class="tour-top">
+      <div><h2 id="project-name"></h2><p id="preview-note">Read-only demo · Sample data</p></div>
+      <button id="close" type="button" aria-label="Close demo" autofocus>
+        <svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <img id="scene" width="480" height="252" alt="">
+    <div class="tour-info">
+      <div id="steps" aria-label="Demo steps" role="group"></div>
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        <h3 id="step-title"></h3>
+        <p id="step-detail"></p>
+      </div>
+      <div class="tour-actions">
+        <a class="access">Email for access <span aria-hidden="true">↗</span></a>
+        <button id="next" type="button" class="primary"></button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

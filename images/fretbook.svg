@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 252" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" fill="#1d2840">
+  <title>Fretbook practice session</title>
+  <style>
+    .scene { display:none }
+    .scene:target { display:inline }
+    .scene:target ~ .default { display:none }
+    .label { font-size:13px; font-weight:600; fill:#50607d }
+    .num {font: bold 14px monospace; text-anchor:middle; stroke:white;stroke-width:5;paint-order:stroke}
+  </style>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#e8edff"/><stop offset="1" stop-color="#c7d7ff"/>
+    </linearGradient>
+    <linearGradient id="cover" x2="0" y2="1">
+      <stop stop-color="#354fbe"/><stop offset=".65" stop-color="#fa9a76"/><stop offset="1" stop-color="#ffe4b5"/>
+    </linearGradient>
+    <g id="tab">
+      <rect x="48" y="82" width="384" height="136" rx="11" fill="#fff"/>
+      <g fill="#69738c" font-size="11" font-weight="600">
+        <text x="72" y="104">01</text><text x="253" y="104">02</text>
+      </g>
+      <path stroke="#acb7cc" fill="none" d="M72 119H410M72 134H410M72 149H410M72 164H410M72 179H410M72 194H410M72 119V194M242 119V194M410 119V194"/>
+      <g class="num">
+        <text x="88" y="184">5</text><text x="112" y="184">7</text>
+        <text x="136" y="169">5</text><text x="160" y="169">7</text>
+        <text x="184" y="154">5</text><text x="208" y="154">7</text>
+        <text x="262" y="139">5</text><text x="286" y="139">8</text>
+        <text x="310" y="124">5</text><text x="334" y="139">8</text>
+        <text x="358" y="139">5</text><text x="382" y="154">7</text>
+      </g>
+    </g>
+    <g id="cursor">
+      <rect x="173" y="112" width="22" height="90" rx="5" fill="#325fea" opacity=".14"/>
+      <rect x="173" y="138" width="22" height="22" rx="5" fill="#3157d5"/>
+      <text x="184" y="154" text-anchor="middle" font-size="14" fill="white" font-weight="700">5</text>
+    </g>
+  </defs>
+  <rect width="480" height="252" fill="url(#bg)"/>
+  <rect x="30" y="26" width="420" height="210" rx="18" fill="#2e4eaa" opacity=".14"/>
+  <rect x="30" y="21" width="420" height="210" rx="18" fill="#f6f8ff" stroke="#fff"/>
+  <rect x="50" y="38" width="42" height="42" rx="8" fill="url(#cover)"/>
+  <circle cx="72" cy="62" r="9" fill="#ffe2a0"/>
+  <path d="M50 61 60 67 72 70 86 59 92 62V72Q92 80 84 80H58Q50 80 50 72Z" fill="#243265"/>
+  <path d="M50 70 60 69 78 73 92 67V73Q92 80 84 80H58Q50 80 50 72Z" fill="#121c43"/>
+  <text x="105" y="55" font-size="19" font-weight="700" letter-spacing="-.65">Evening warm-up</text>
+  <text x="106" y="73" class="label">Guitar · 80 BPM</text>
+  <g class="scene" id="recording">
+    <text x="425" y="62" class="label" text-anchor="end">Audio clip</text>
+    <rect x="48" y="92" width="384" height="120" rx="11" fill="white"/>
+    <g stroke="#3157d5" stroke-linecap="round" stroke-width="4" transform="translate(72 141)">
+      <path id="wave" d="M0-4V4M8-9V9M16-18V18M24-13V13M32-24V24M40-31V31M48-14V14M56-7V7M64-13V13M72-6V6M80-3V3"/>
+      <use href="#wave" x="88" transform="scale(1 .65)"/><use href="#wave" x="176"/><use href="#wave" x="264" transform="scale(1 .78) translate(-8)"/>
+    </g>
+    <text x="72" y="195" class="label">Warm-up.m4a</text><text x="410" y="195" text-anchor="end" class="label">0:06</text>
+  </g>
+  <g class="scene" id="loop">
+    <rect x="306" y="42" width="121" height="32" rx="16" fill="#3157d5"/>
+    <text x="366" y="63" font-weight="600" font-size="14" text-anchor="middle" fill="white">Loop · 0.75×</text>
+    <use href="#tab" y="6"/>
+    <rect x="246" y="95" width="177" height="124" rx="7" fill="#3157d5" fill-opacity=".08" stroke="#3157d5" stroke-width="2"/>
+    <rect x="275" y="129" width="22" height="22" rx="5" fill="#3157d5"/><text x="286" y="145" fill="white" text-anchor="middle" font-size="14" font-weight="700">8</text>
+  </g>
+  <g class="default">
+    <rect x="326" y="43" width="101" height="30" rx="15" fill="#e2eaff"/>
+    <path d="M340 56v4m5-9v14m5-17v20m5-15v10m5-7v4" stroke-linecap="round" stroke-width="2.8" stroke="#3157d5"/>
+    <text x="371" y="63" font-weight="600" font-size="14" fill="#3157d5">1.0×</text>
+    <use href="#tab" y="6"/><use href="#cursor" y="6"/>
+  </g>
+</svg>
