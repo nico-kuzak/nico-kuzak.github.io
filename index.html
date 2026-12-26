@@ -10,8 +10,8 @@
   <meta property="og:description" content="My work at Rocket Money and side projects for guitar practice and parking.">
   <meta property="og:image" content="https://nicokuzak.com/images/nico1.jpg">
   <link rel="icon" href="images/favicon.png" type="image/jpeg">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="portfolio.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="portfolio.js?v=4" defer></script>
 </head>
 <body>
   <header id="top">
@@ -19,10 +19,10 @@
       <h1>Nico Kuzak</h1>
       <p class="subtitle">Senior Machine Learning Engineer @ Rocket Money</p>
       <nav aria-label="Main">
-        <a href="#bio">About</a>
         <a href="#professional">Work</a>
         <a href="#projects">Projects</a>
         <a href="#hobbies">Hobbies</a>
+        <a href="#contact">Contact</a>
       </nav>
       <div class="socials">
         <a href="https://x.com/nicokuzak" target="_blank" rel="noopener" aria-label="X" title="X" class="x"></a>
@@ -33,8 +33,8 @@
     </div>
     <div class="photos">
       <img id="portrait" src="images/web/nico1.webp" width="960" height="636" alt="Nico Kuzak" fetchpriority="high">
-      <button type="button" id="next-photo" aria-label="Next photo" hidden>
-        <span id="counter">1 / 4</span>
+      <button type="button" id="next-photo" aria-label="Next photo" aria-describedby="counter" hidden>
+        <span id="counter" aria-live="polite" aria-atomic="true">1 / 4</span>
         <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </button>
     </div>
@@ -45,11 +45,6 @@
   </header>
 
   <main>
-    <section id="bio">
-      <h2>About Me</h2>
-      <p>Hello! I'm Nico Kuzak, a Senior Machine Learning Engineer @ Rocket Money. Stay tuned for updates!</p>
-    </section>
-
     <section id="professional">
       <h2>Professional</h2>
       <div class="resume-links">
@@ -73,6 +68,7 @@
           </a>
           <h3><a href="#fretbook" aria-haspopup="dialog">Fretbook</a></h3>
           <p>Turn a recording into a guitar tab, slow it down, and loop the tricky bars until they click.</p>
+          <p class="stack">Built with JavaScript, Web Audio and Node.js</p>
           <div class="actions">
             <a class="primary" href="#fretbook" aria-haspopup="dialog" aria-label="View Fretbook demo"><span aria-hidden="true">▶</span> View demo</a>
             <a class="access" href="mailto:nico@kuzak.me?subject=Fretbook%20access&amp;body=Hi%20Nico%2C%0A%0AI%27d%20like%20to%20try%20Fretbook.%20Could%20you%20send%20me%20an%20invite%3F" aria-label="Email Nico for access to Fretbook">Email for access <span aria-hidden="true">↗</span></a>
@@ -84,6 +80,7 @@
           </a>
           <h3><a href="#canvas-garage" aria-haspopup="dialog">Canvas Garage</a></h3>
           <p>Save a parking spot in two taps. Find it later on a map, right from your iPhone Home Screen.</p>
+          <p class="stack">Built with Node.js, Vercel Blob and Scriptable</p>
           <div class="actions">
             <a class="primary" href="#canvas-garage" aria-haspopup="dialog" aria-label="View Canvas Garage demo"><span aria-hidden="true">▶</span> View demo</a>
             <a class="access" href="mailto:nico@kuzak.me?subject=Canvas%20Garage%20access&amp;body=Hi%20Nico%2C%0A%0AI%27d%20like%20to%20try%20Canvas%20Garage.%20Could%20you%20send%20me%20an%20invite%3F" aria-label="Email Nico for access to Canvas Garage">Email for access <span aria-hidden="true">↗</span></a>
@@ -96,9 +93,9 @@
     <section id="hobbies">
       <h2>Hobbies</h2>
       <ul>
-        <li>⚽ Playing &amp; watching soccer (Boca Juniors + Argentina)</li>
+        <li>⚽ Playing &amp; watching soccer (<a href="https://www.bocajuniors.com.ar/" target="_blank" rel="noopener">Boca Juniors</a> + <a href="https://www.afa.com.ar/selecciones/seleccion-mayor" target="_blank" rel="noopener">Argentina</a>)</li>
         <li>🧗 Rock climbing</li>
-        <li>📚 Reading Substacks &amp; Stratechery</li>
+        <li>📚 Reading Substacks &amp; <a href="https://stratechery.com/" target="_blank" rel="noopener">Stratechery</a></li>
         <li>💻 Vibecoded side projects</li>
         <li>🧘 Yoga</li>
       </ul>
@@ -122,7 +119,7 @@
   </main>
 
   <footer>
-    <p>© <span id="year">2026</span> Nico Kuzak — All Rights Reserved</p>
+    <p>© <span id="year">2026</span> Nico Kuzak</p>
   </footer>
 
   <dialog id="tour" aria-labelledby="project-name" aria-describedby="preview-note">

@@ -22,12 +22,42 @@ const photos = [
   'Nico and three friends in formalwear'
 ];
 let photo = 0;
-byId('next-photo').hidden = false;
-byId('next-photo').addEventListener('click', () => {
-  photo = (photo + 1) % photos.length;
+const gallery = byId('next-photo');
+gallery.hidden = false;
+function changePhoto(direction) {
+  photo = (photo + direction + photos.length) % photos.length;
   byId('portrait').src = 'images/web/nico' + (photo + 1) + '.webp?v=2';
   byId('portrait').alt = photos[photo];
   byId('counter').textContent = (photo + 1) + ' / ' + photos.length;
+}
+
+let start = null;
+let dragged = false;
+gallery.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  dragged = false;
+  start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  gallery.setPointerCapture(event.pointerId);
+});
+gallery.addEventListener('pointercancel', () => { start = null; });
+gallery.addEventListener('pointerup', event => {
+  if (start?.id !== event.pointerId) return;
+  const dx = event.clientX - start.x;
+  const dy = event.clientY - start.y;
+  start = null;
+  // A drag can also fire a click. Ignore that click but keep keyboard activation.
+  dragged = Math.hypot(dx, dy) > 12;
+  if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy)) {
+    changePhoto(dx < 0 ? 1 : -1);
+  }
+});
+gallery.addEventListener('click', event => {
+  if (!dragged || event.detail === 0) changePhoto(1);
+});
+gallery.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  changePhoto(event.key === 'ArrowLeft' ? -1 : 1);
 });
 
 // Each frame is a local illustration. The tours never connect to the apps.
